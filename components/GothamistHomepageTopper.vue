@@ -161,9 +161,12 @@ const filteredLatestArticles = computed(() => {
     }
   }
   .homepage-topper-latest {
-    // Nativo inserts the sponsored card before the last Latest story.
+    // Nativo inserts the sponsored card before the last Latest story with
+    // `margin: -1rem 0`, which pulls #ntv-latest-1 up into the card and
+    // clips the top padding against this content-visibility: auto container.
     > :has(~ #ntv-latest-1) {
-      contain: paint;
+      margin-top: 0;
+      margin-bottom: 1rem;
     }
 
     .v-card.mod-small .image-with-caption {
